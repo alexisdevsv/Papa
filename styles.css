@@ -1,0 +1,345 @@
+
+/* =====================================
+   CUMPLEAÑOS DE PAPÁ
+   PANTALLA DE BLOQUEO
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #080d19;
+    color: white;
+    min-height: 100vh;
+}
+
+/* PANTALLA PRINCIPAL */
+    #pantallaBloqueo {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+
+    background-image:
+        linear-gradient(rgba(5, 10, 25, 0.55), rgba(5, 10, 25, 0.70)),
+        url("fondo-papa.jpg");
+
+    background-size: contain;
+background-position: center;
+background-repeat: no-repeat;
+background-color: #0b1220;
+}
+
+/* CONTENIDO */
+
+.contenido {
+    width: 100%;
+    max-width: 850px;
+    text-align: center;
+    animation: aparecer 1.5s ease;
+}
+
+.etiqueta {
+    color: #e9c77b;
+    letter-spacing: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 7vw, 75px);
+    line-height: 1.15;
+    margin: 35px 0 20px;
+    font-weight: normal;
+}
+
+.mensaje {
+    color: #d5d7df;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* CUENTA REGRESIVA */
+
+.contador {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin: 55px auto 35px;
+    flex-wrap: wrap;
+}
+
+.tiempo {
+    width: 115px;
+    padding: 22px 10px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(233,199,123,0.35);
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+}
+
+.tiempo span {
+    display: block;
+    font-size: 38px;
+    color: #e9c77b;
+    font-weight: 300;
+}
+
+.tiempo small {
+    display: block;
+    margin-top: 8px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #d5d7df;
+}
+
+#mensajeEstado {
+    color: #d5d7df;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+.decoracion {
+    color: #e9c77b;
+    font-size: 30px;
+    margin-top: 35px;
+    animation: brillo 2s infinite alternate;
+}
+
+/* BOTÓN */
+
+#botonAbrir {
+    margin-top: 30px;
+    padding: 16px 35px;
+    border: none;
+    border-radius: 30px;
+    background: #e9c77b;
+    color: #172033;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#botonAbrir:hover {
+    background: #fff0bd;
+    transform: scale(1.05);
+}
+
+/* SORPRESA */
+
+#contenidoSorpresa {
+    min-height: 100vh;
+    padding: 40px 20px;
+    text-align: center;
+    background: #080d19;
+}
+
+#contenidoSorpresa h1 {
+    color: #e9c77b;
+}
+
+/* ANIMACIONES */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes brillo {
+    from {
+        opacity: 0.5;
+    }
+
+    to {
+        opacity: 1;
+        text-shadow: 0 0 20px #e9c77b;
+    }
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 500px) {
+
+    .contador {
+        gap: 10px;
+    }
+
+    .tiempo {
+        width: 95px;
+        padding: 17px 5px;
+    }
+
+    .tiempo span {
+        font-size: 30px;
+    }
+
+    .mensaje {
+        font-size: 15px;
+    }
+
+}
+
+/* =================================
+   ILUMINACIÓN PROFESIONAL VERDE
+   EFECTO MOVING HEADS
+================================= */
+
+#pantallaBloqueo {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* Contenedor de las luces */
+.luces-discoteca {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Haces de luz */
+.haz-luz {
+    position: absolute;
+    top: -35%;
+    width: 100px;
+    height: 170%;
+    transform-origin: top center;
+    filter: blur(9px);
+    opacity: 0.65;
+    mix-blend-mode: screen;
+}
+
+/* LUZ 1 */
+.haz-luz:nth-child(1) {
+    left: 5%;
+    background: linear-gradient(to bottom, rgba(0,255,80,.8), rgba(0,255,80,.12) 65%, transparent);
+    animation: movingLeft 5s ease-in-out infinite alternate;
+}
+
+/* LUZ 2 */
+.haz-luz:nth-child(2) {
+    left: 25%;
+    background: linear-gradient(to bottom, rgba(80,255,120,.8), rgba(0,255,100,.12) 70%, transparent);
+    animation: movingCenter 4s ease-in-out infinite alternate;
+}
+
+/* LUZ 3 */
+.haz-luz:nth-child(3) {
+    left: 45%;
+    background: linear-gradient(to bottom, rgba(0,255,40,.8), rgba(0,255,40,.12) 65%, transparent);
+    animation: movingRight 6s ease-in-out infinite alternate;
+}
+
+/* LUZ 4 */
+.haz-luz:nth-child(4) {
+    left: 65%;
+    background: linear-gradient(to bottom, rgba(50,255,90,.8), rgba(0,255,80,.12) 65%, transparent);
+    animation: movingLeft 5.5s ease-in-out infinite alternate-reverse;
+}
+
+/* LUZ 5 */
+.haz-luz:nth-child(5) {
+    left: 85%;
+    background: linear-gradient(to bottom, rgba(0,255,120,.8), rgba(0,255,100,.12) 65%, transparent);
+    animation: movingCenter 7s ease-in-out infinite alternate-reverse;
+}
+
+/* Animaciones de movimiento */
+@keyframes movingLeft {
+    from { transform: rotate(-35deg); }
+    to { transform: rotate(35deg); }
+}
+
+@keyframes movingCenter {
+    from { transform: rotate(35deg); }
+    to { transform: rotate(-35deg); }
+}
+
+@keyframes movingRight {
+    from { transform: rotate(30deg); }
+    to { transform: rotate(-40deg); }
+}
+
+/* Destellos ambientales */
+.luces-discoteca::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 30%,
+            rgba(0, 255, 80, 0.22), transparent 25%),
+        radial-gradient(circle at 80% 65%,
+            rgba(0, 255, 60, 0.20), transparent 30%);
+    animation: destellos 3s ease-in-out infinite alternate;
+}
+
+@keyframes destellos {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+/* El contenido permanece por encima de las luces */
+#pantallaBloqueo .contenido {
+    position: relative;
+    z-index: 2;
+}
+
+/* =================================
+   ADAPTACIÓN PARA TELÉFONOS
+================================= */
+
+@media (max-width: 768px) {
+
+    #pantallaBloqueo {
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 20px 14px;
+        box-sizing: border-box;
+    }
+
+    #pantallaBloqueo .contenido {
+        width: 100%;
+        max-width: 100%;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+
+    .haz-luz {
+        width: 55px;
+        filter: blur(7px);
+        opacity: 0.5;
+    }
+
+    #pantallaBloqueo h1 {
+        font-size: clamp(1.7rem, 8vw, 2.5rem);
+    }
+
+    #pantallaBloqueo p {
+        font-size: clamp(0.9rem, 4vw, 1.1rem);
+    }
+}
+
+/* Evitar desbordamientos horizontales */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}

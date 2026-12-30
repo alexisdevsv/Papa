@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Una sorpresa especial ❤️</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <audio id="musicaFondo" autoplay loop>
+    <source src="audio-fondo.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- PANTALLA DE BLOQUEO -->
+    <main id="pantallaBloqueo">
+
+    <div class="luces-discoteca">
+        <div class="haz-luz"></div>
+        <div class="haz-luz"></div>
+        <div class="haz-luz"></div>
+        <div class="haz-luz"></div>
+        <div class="haz-luz"></div>
+    </div>
+        <div class="contenido">
+
+            <span class="etiqueta">✦ UN MOMENTO ESPECIAL ✦</span>
+
+            <h1>Algo especial<br>está por llegar...</h1>
+
+            <p class="mensaje">
+                Papá, hay momentos que merecen
+                ser esperados con el corazón.
+            </p>
+
+            <div class="contador">
+
+                <div class="tiempo">
+                    <span id="dias">00</span>
+                    <small>DÍAS</small>
+                </div>
+
+                <div class="tiempo">
+                    <span id="horas">00</span>
+                    <small>HORAS</small>
+                </div>
+
+                <div class="tiempo">
+                    <span id="minutos">00</span>
+                    <small>MINUTOS</small>
+                </div>
+
+                <div class="tiempo">
+                    <span id="segundos">00</span>
+                    <small>SEGUNDOS</small>
+                </div>
+
+            </div>
+
+            <p id="mensajeEstado">
+                Esta sorpresa todavía está esperando su momento...
+            </p>
+
+            <button id="botonAbrir" hidden>
+                Abrir mi sorpresa ❤️
+            </button>
+
+            <div class="decoracion">✦</div>
+
+        </div>
+
+    </main>
+
+    <!-- CONTENIDO DE LA SORPRESA -->
+    <section id="contenidoSorpresa" hidden>
+
+        <h1>¡Feliz cumpleaños, papá! ❤️</h1>
+
+        <p>
+            Aquí comenzará tu sorpresa.
+            Pronto agregaremos el contenido especial.
+        </p>
+
+    </section>
+
+    <script src="bloqueo.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</body>
+</html>
